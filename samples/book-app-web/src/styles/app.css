@@ -104,17 +104,20 @@ select {
 .filters {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
-  gap: 16px;
+  align-items: end;
+  gap: 18px;
   margin-bottom: 28px;
-  padding: 20px;
+  padding: 22px;
   border-radius: 24px;
 }
 
 .filters label {
   display: grid;
-  gap: 8px;
-  color: #4b5563;
-  font-weight: 700;
+  gap: 7px;
+  color: #374151;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.025em;
 }
 
 .filters input,
@@ -125,6 +128,12 @@ select {
   border-radius: 14px;
   color: #111827;
   background: white;
+}
+
+.filters input:focus,
+.filters select:focus {
+  border-color: #6d5dfc;
+  outline: 3px solid rgb(109 93 252 / 20%);
 }
 
 .book-results {
