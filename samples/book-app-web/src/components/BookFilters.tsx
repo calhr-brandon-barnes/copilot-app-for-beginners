@@ -23,7 +23,7 @@ export function BookFilters({
   return (
     <section className="filters" aria-label="Book filters">
       <label>
-        Search
+        Search books
         <input
           type="search"
           value={searchTerm}
@@ -45,7 +45,7 @@ export function BookFilters({
       </label>
 
       <label>
-        Status
+        Reading status
         <select
           value={readingStatus}
           onChange={(event) => onReadingStatusChange(event.target.value as ReadingStatus)}
