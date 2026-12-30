@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { BookCard } from "./components/BookCard";
 import { BookFilters } from "./components/BookFilters";
 import { ReadingStats } from "./components/ReadingStats";
+import { ScrollToTopButton } from "./components/ScrollToTopButton";
 import { books, type Book } from "./data/books";
 import "./styles/app.css";
 
@@ -47,7 +48,9 @@ export default function App() {
     <main className="app-shell">
       <section className="hero">
         <p className="eyebrow">GitHub Copilot app sample</p>
-        <h1>Book Collection</h1>
+        <h1 id="page-title" tabIndex={-1}>
+          Book Collection
+        </h1>
         <p>
           Explore a small reading list used throughout the course to practice issues, pull
           requests, review comments, tests, and browser validation.
@@ -87,6 +90,8 @@ export default function App() {
           </div>
         )}
       </section>
+
+      <ScrollToTopButton resultCount={filteredBooks.length} />
     </main>
   );
 }
