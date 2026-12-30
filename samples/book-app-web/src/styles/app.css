@@ -127,6 +127,29 @@ select {
   background: white;
 }
 
+.filters__clear {
+  grid-column: 1 / -1;
+  justify-self: end;
+  min-block-size: 44px;
+  padding: 10px 16px;
+  border: 1px solid #4f46e5;
+  border-radius: 14px;
+  color: #312e81;
+  background: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filters__clear:hover {
+  border-color: #312e81;
+  background: #eef2ff;
+}
+
+.filters__clear:focus-visible {
+  outline: 3px solid #818cf8;
+  outline-offset: 2px;
+}
+
 .book-results {
   display: grid;
   gap: 16px;
@@ -263,5 +286,9 @@ select {
   .filters,
   .book-grid {
     grid-template-columns: 1fr;
+  }
+
+  .filters__clear {
+    justify-self: stretch;
   }
 }

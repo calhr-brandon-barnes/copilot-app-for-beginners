@@ -1,4 +1,5 @@
 import React from "react";
+import { useRef } from "react";
 import type { ReadingStatus } from "../App";
 
 type BookFiltersProps = {
@@ -6,9 +7,11 @@ type BookFiltersProps = {
   searchTerm: string;
   selectedGenre: string;
   readingStatus: ReadingStatus;
+  hasActiveFilters: boolean;
   onSearchTermChange: (value: string) => void;
   onGenreChange: (value: string) => void;
   onReadingStatusChange: (value: ReadingStatus) => void;
+  onClearFilters: () => void;
 };
 
 export function BookFilters({
@@ -16,15 +19,25 @@ export function BookFilters({
   searchTerm,
   selectedGenre,
   readingStatus,
+  hasActiveFilters,
   onSearchTermChange,
   onGenreChange,
-  onReadingStatusChange
+  onReadingStatusChange,
+  onClearFilters
 }: BookFiltersProps) {
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  const handleClearFilters = () => {
+    onClearFilters();
+    searchInputRef.current?.focus();
+  };
+
   return (
-    <section className="filters" aria-label="Book filters">
+    <search className="filters" aria-label="Book filters">
       <label>
         Search
         <input
+          ref={searchInputRef}
           type="search"
           value={searchTerm}
           placeholder="Search by title or author"
@@ -55,6 +68,12 @@ export function BookFilters({
           <option value="unread">Unread</option>
         </select>
       </label>
-    </section>
+
+      {hasActiveFilters && (
+        <button className="filters__clear" type="button" onClick={handleClearFilters}>
+          Clear filters
+        </button>
+      )}
+    </search>
   );
 }
